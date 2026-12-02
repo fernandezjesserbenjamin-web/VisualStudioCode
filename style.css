@@ -1,0 +1,386 @@
+:root {
+    --bg-crema: #0c6527cb;
+    --bg-papel: #f9ecde;
+    --verde-pizarra: #138058;
+    --verde-oscuro: #3f6664;
+    --rosa-taller: #e8a598;
+    --madera-calida: #e2b887;
+    --texto-tinta: #3d3532;
+    --borde-pixel: #4a403d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-crema);
+    background-image:
+        linear-gradient(to right, rgba(2, 5, 5, 0.186) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.19) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--texto-tinta);
+    font-family: "Nunito", sans-serif;
+    line-height: 1.6;
+}
+
+/* --- Barra Superior --- */
+.navbar {
+    background-color: var(--bg-papel);
+    border-bottom: 3px solid var(--borde-pixel);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: 0 4px 0 rgba(74, 64, 61, 0.1);
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-area h1 {
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.sub-logo {
+    display: block;
+    font-size: 0.8rem;
+    color: #6b5e59;
+    font-weight: 600;
+}
+
+.badge-pixel {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.65rem;
+    background-color: var(--rosa-taller);
+    color: var(--texto-tinta);
+    padding: 7px 10px;
+    border: 2px solid var(--borde-pixel);
+    box-shadow: 2px 2px 0 var(--borde-pixel);
+}
+
+.nav-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.nav-btn {
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    font-size: 0.9rem;
+    background-color: #f7efe2;
+    color: var(--texto-tinta);
+    border: 2px solid var(--borde-pixel);
+    padding: 7px 14px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--borde-pixel);
+    transition: transform 0.1s, background-color 0.15s;
+}
+
+.nav-btn:hover {
+    background-color: var(--madera-calida);
+}
+
+.nav-btn.activo {
+    background-color: var(--verde-pizarra);
+    color: #fff;
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--borde-pixel);
+}
+
+/* --- Contenedor --- */
+.container {
+    max-width: 980px;
+    margin: 2.2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* --- Tarjetas de Taller --- */
+.card-taller {
+    background-color: var(--bg-papel);
+    border: 3px solid var(--borde-pixel);
+    box-shadow: 6px 6px 0 var(--madera-calida);
+    padding: 1.8rem;
+}
+
+.note-pink {
+    box-shadow: 6px 6px 0 var(--rosa-taller);
+}
+
+.note-teal {
+    box-shadow: 6px 6px 0 var(--verde-pizarra);
+}
+
+.mini-kicker {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.6rem;
+    color: var(--verde-oscuro);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 1.3rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 2px dashed rgba(74, 64, 61, 0.25);
+}
+
+.card-header h2 {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: var(--texto-tinta);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tag-curso {
+    background-color: #dceceb;
+    color: var(--verde-oscuro);
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 5px 11px;
+    border: 2px solid var(--verde-pizarra);
+}
+
+.btn-secundario {
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    background-color: #fff3d6;
+    color: var(--texto-tinta);
+    border: 2px solid var(--borde-pixel);
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+/* --- Marco del Juego --- */
+.game-frame-wrapper {
+    position: relative;
+    width: 91%;
+    height: 400px;
+    background-color: #2c2623;
+    border: 4px solid var(--borde-pixel);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modo-enfoque .game-frame-wrapper {
+    height: 580px;
+}
+
+.p5-iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.placeholder-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #f3e5d0 0%, #dceceb 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+}
+
+.pixel-text {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.88rem;
+    margin-bottom: 0.9rem;
+}
+
+.sub-text {
+    max-width: 500px;
+    font-size: 0.95rem;
+}
+
+.sub-text code {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 2px 6px;
+    border: 1px solid var(--borde-pixel);
+    font-weight: 700;
+}
+
+.game-footer-bar {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.controles-rapidos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+kbd {
+    background-color: #f3e5d0;
+    border: 2px solid var(--borde-pixel);
+    padding: 2px 6px;
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.65rem;
+}
+
+.btn-pixel {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.68rem;
+    background-color: var(--verde-pizarra);
+    color: #fff;
+    border: 2px solid var(--borde-pixel);
+    padding: 10px 14px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--borde-pixel);
+}
+
+.btn-pixel:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--borde-pixel);
+}
+
+/* --- Sección 2: Proceso --- */
+.bloque-tematica h3,
+.subtitulo-bloque {
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.78rem;
+    margin-bottom: 0.75rem;
+    color: var(--verde-oscuro);
+}
+
+.subtitulo-bloque {
+    margin-top: 1.5rem;
+}
+
+.etapas-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+.tab-etapa {
+    font-family: "Nunito", sans-serif;
+    font-weight: 800;
+    background-color: #fbf3e4;
+    border: 2px solid var(--borde-pixel);
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.tab-etapa.activa {
+    background-color: var(--rosa-taller);
+}
+
+.etapa-detalle-box {
+    background-color: #fbf5eb;
+    border: 2px solid var(--borde-pixel);
+    padding: 1rem 1.2rem;
+}
+
+.etapa-detalle-box strong {
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+/* --- Sección 3: Equipo --- */
+.intro-equipo {
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+.equipo-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.tarjeta-miembro {
+    flex: 1 1 260px;
+    max-width: 340px;
+    background-color: #fbf5eb;
+    border: 2px solid var(--borde-pixel);
+    box-shadow: 4px 4px 0 var(--madera-calida);
+    padding: 1.35rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.pixel-avatar {
+    width: 72px;
+    height: 72px;
+    background-color: var(--rosa-taller);
+    border: 2px solid var(--borde-pixel);
+    box-shadow: 3px 3px 0 var(--borde-pixel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.1rem;
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+}
+
+.pixel-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.tarjeta-miembro h3 {
+    font-size: 1.08rem;
+    font-weight: 800;
+    margin-bottom: 0.35rem;
+}
+
+.rol-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    background-color: #dceceb;
+    color: var(--verde-oscuro);
+    border: 1.5px solid var(--verde-pizarra);
+    padding: 2px 8px;
+    margin-bottom: 0.65rem;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    font-size: 0.9rem;
+    color: #6e625d;
+}

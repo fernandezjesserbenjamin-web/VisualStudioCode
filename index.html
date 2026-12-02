@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TP Final — Aventura / Juego p5.js</title>
+
+    <!-- Tipografías: Pixel para títulos/botones + Nunito para lectura -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Press+Start+2P&display=swap"
+        rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Framework React + Babel (permite usar componentes y JSX directo en VS Code) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useRef } = React;
+
+        // =====================================================================
+        // DATOS EDITABLES DEL PROYECTO (Completá con la info de tu grupo)
+        // =====================================================================
+        const RUTA_JUEGO_P5 = "juego p5.js/index.html"; 
+
+        const INFO_PROYECTO = {
+            titulo: "Juego: ¡A Estudiar!",
+            subtitulo: "Trabajo Final de Comisión 3 • Aventura / Juego en p5.js",
+            tematica:
+                "Ambientado en el clima cotidiano facultativo, el proyecto retrata la carrera contra reloj para juntar materiales y apuntes antes de la entrega, sorteando distracciones y sumando impulsos como el mate.",
+            etapasProduccion: [
+                {
+                    fase: "01. Concepto y Estética",
+                    detalle: "Definición de la temática universitaria, en la facultad se arma una dinámica rápida para juntar materiales antes de que se acabe el tiempo. Elegimos una estética pixel art con aire caricaturesco para darle ese toque unico y original."
+                },
+                {
+                    fase: "02. Sprites y Escenarios",
+                    detalle: "Diseñamos el escenario del aula, el personaje y los distintos ítems con roles claros: hojas y libros como materiales a recolectar (meta de 15), el celular como distracción que hace perder si se toca, y el mate como potenciador temporal de velocidad. Todos los recursos gráficos y textos se cargan y preparan ordenadamente para renderizarse en el canvas."
+                },
+                {
+                    fase: "03. Programación en p5.js",
+                    detalle: "Estructuramos el juego en p5.js separando responsabilidades entre lógica principal, personaje, objetos y pantallas/estados (inicio, partida en curso, victoria y derrota). Programamos el movimiento del jugador, la aparición y caída/movimiento de los objetos, la detección de colisiones, el contador de materiales recolectados, el cronómetro de la partida, el efecto temporal del mate y el reinicio completo del juego."
+                }
+            ],
+            integrantes: [
+                {
+                    nombre: "Diamela Molteni",
+                    rol: "Programación p5.js & Lógica",
+                    aporte: "Mecánicas, estados de juego y estructura del código.",
+                    foto: "img/diamela.jpeg"
+                },
+                {
+                    nombre: "Benjamin Fernandez Jesser",
+                    rol: "Pixel Art & Animación",
+                    aporte: "Sprites, fondos, interfaz retro y estética visual.",
+                    foto: "img/benjamin.jpeg"
+                }
+            ]
+        };
+
+        // =====================================================================
+        // SECCIÓN 1: JUEGO / AVENTURA GRÁFICA (p5.js)
+        // =====================================================================
+        function SeccionJuego() {
+            const iframeRef = useRef(null);
+
+            const reiniciarJuego = () => {
+                if (iframeRef.current && RUTA_JUEGO_P5) {
+                    iframeRef.current.contentWindow.location.reload();
+                }
+            };
+
+            return (
+                <section className="card-taller">
+                    <div className="card-header">
+                        <div>
+                            <span className="mini-kicker">01 / ACCESO INTERACTIVO</span>
+                            <h2>{INFO_PROYECTO.titulo}</h2>
+                        </div>
+                        <div className="header-actions">
+                            <span className="tag-curso">p5.js • Pixel Art</span>
+                        </div>
+                    </div>
+
+                    {/* ESPACIO RESERVADO PARA TU APP DE P5.JS */}
+                    <div className="game-frame-wrapper">
+                        {RUTA_JUEGO_P5 ? (
+                            <iframe
+                                ref={iframeRef}
+                                src={RUTA_JUEGO_P5}
+                                title="App p5.js"
+                                className="p5-iframe"
+                                scrolling="no"
+                            />
+                        ) : (
+                            <div className="placeholder-overlay">
+                                <p className="pixel-text">ESPACIO RESERVADO PARA P5.JS</p>
+                                <p className="sub-text">
+                                    Poné la ruta de tu juego en <code>RUTA_JUEGO_P5</code> (por ejemplo:{" "}
+                                    <code>"juego/index.html"</code>) para cargarlo acá.
+                                </p>
+                            </div>
+                        )}
+                    </div>
+
+                    <div className="game-footer-bar">
+                        <div className="controles-rapidos">
+                            <span><kbd>← →</kbd> / <kbd>A D</kbd> Moverse</span>
+                            <span>•</span>
+                            <span>Juntá materiales y evitá distracciones</span>
+                        </div>
+                        <button type="button" className="btn-pixel" onClick={reiniciarJuego}>
+                            ↻ Reiniciar Juego
+                        </button>
+                    </div>
+                </section>
+            );
+        }
+
+        // =====================================================================
+        // SECCIÓN 2: TEMÁTICA Y PROCESO DE PRODUCCIÓN
+        // =====================================================================
+        function SeccionProceso() {
+            const [etapaActiva, setEtapaActiva] = useState(0);
+
+            return (
+                <section className="card-taller note-pink">
+                    <div className="card-header">
+                        <div>
+                            <span className="mini-kicker">02 / NARRATIVA Y DESARROLLO</span>
+                            <h2>Temática y Proceso de Producción</h2>
+                        </div>
+                        <span className="tag-curso">Bitácora</span>
+                    </div>
+
+                    <div className="bloque-tematica">
+                        <h3>Temática del Proyecto</h3>
+                        <p>{INFO_PROYECTO.tematica}</p>
+                    </div>
+
+                    <h3 className="subtitulo-bloque">Etapas de Producción (clic para explorar)</h3>
+                    <div className="etapas-tabs">
+                        {INFO_PROYECTO.etapasProduccion.map((etapa, idx) => (
+                            <button
+                                key={etapa.fase}
+                                type="button"
+                                className={`tab-etapa ${etapaActiva === idx ? "activa" : ""}`}
+                                onClick={() => setEtapaActiva(idx)}
+                            >
+                                {etapa.fase}
+                            </button>
+                        ))}
+                    </div>
+
+                    <div className="etapa-detalle-box">
+                        <strong>{INFO_PROYECTO.etapasProduccion[etapaActiva].fase}</strong>
+                        <p>{INFO_PROYECTO.etapasProduccion[etapaActiva].detalle}</p>
+                    </div>
+                </section>
+            );
+        }
+
+        // =====================================================================
+        // SECCIÓN 3: INTEGRANTES DEL EQUIPO
+        // =====================================================================
+        function AvatarIntegrante({ foto, nombre }) {
+            const [errorImg, setErrorImg] = useState(false);
+
+            if (foto && !errorImg) {
+                return (
+                    <div className="pixel-avatar">
+                        <img
+                            src={foto}
+                            alt={`Foto de ${nombre}`}
+                            onError={() => setErrorImg(true)}
+                        />
+                    </div>
+                );
+            }
+
+            return (
+                <div className="pixel-avatar" aria-hidden="true">
+                    ★
+                </div>
+            );
+        }
+
+        function SeccionEquipo() {
+            return (
+                <section className="card-taller note-teal">
+                    <div className="card-header">
+                        <div>
+                            <span className="mini-kicker">03 / CRÉDITOS Y COMISIÓN</span>
+                            <h2>Integrantes del Equipo</h2>
+                        </div>
+                        <span className="tag-curso">TP Final</span>
+                    </div>
+
+                    <p className="intro-equipo">
+                        Desarrollo colaborativo realizado para el Trabajo Final de la comisión.
+                    </p>
+
+                    <div className="equipo-grid">
+                        {INFO_PROYECTO.integrantes.map((miembro) => (
+                            <article key={miembro.nombre} className="tarjeta-miembro">
+                                <AvatarIntegrante foto={miembro.foto} nombre={miembro.nombre} />
+                                <h3>{miembro.nombre}</h3>
+                                <span className="rol-badge">{miembro.rol}</span>
+                                <p>{miembro.aporte}</p>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+            );
+        }
+
+        // =====================================================================
+        // APP PRINCIPAL (NAVEGACIÓN ENTRE LAS 3 SECCIONES)
+        // =====================================================================
+        function App() {
+            const [seccionActual, setSeccionActual] = useState("juego");
+
+            return (
+                <>
+                    <header className="navbar">
+                        <div className="logo-area">
+                            <span className="badge-pixel">TP FINAL</span>
+                            <div>
+                                <h1>Taller &amp; p5.js</h1>
+                                <span className="sub-logo">{INFO_PROYECTO.subtitulo}</span>
+                            </div>
+                        </div>
+
+                        <nav className="nav-botones" aria-label="Secciones principales">
+                            <button
+                                type="button"
+                                className={`nav-btn ${seccionActual === "juego" ? "activo" : ""}`}
+                                onClick={() => setSeccionActual("juego")}
+                            >
+                                1. Juego
+                            </button>
+                            <button
+                                type="button"
+                                className={`nav-btn ${seccionActual === "proceso" ? "activo" : ""}`}
+                                onClick={() => setSeccionActual("proceso")}
+                            >
+                                2. Temática y Proceso
+                            </button>
+                            <button
+                                type="button"
+                                className={`nav-btn ${seccionActual === "equipo" ? "activo" : ""}`}
+                                onClick={() => setSeccionActual("equipo")}
+                            >
+                                3. Equipo
+                            </button>
+                        </nav>
+                    </header>
+
+                    <main className="container">
+                        {seccionActual === "juego" && <SeccionJuego />}
+                        {seccionActual === "proceso" && <SeccionProceso />}
+                        {seccionActual === "equipo" && <SeccionEquipo />}
+                    </main>
+
+                    <footer>
+                        <p>Sitio desarrollado con React + estética de taller pixel art • Trabajo Final de Comisión</p>
+                    </footer>
+                </>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById("root"));
+        root.render(<App />);
+    </script>
+</body>
+</html>
